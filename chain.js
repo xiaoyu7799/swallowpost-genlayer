@@ -1,6 +1,13 @@
 import { createAccount, createClient } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
-import proof from "./evidence.json";
+import current from "./evidence.json";
+import previous from "./v1.json";
+
+const params = new URLSearchParams(location.search);
+export const legacy =
+  params.get("v") === "1" || (!params.has("v") && params.has("id"));
+const proof = legacy ? previous : current;
+export const version = legacy ? "1" : "2";
 
 export const address = proof.address;
 export const explorer = "https://explorer-studio.genlayer.com";
@@ -159,6 +166,7 @@ async function follow() {
 }
 
 export async function send(functionName, args, focus) {
+  if (legacy) return status("Archived record. Open version 2 to write.");
   if (busy) return;
   if (localStorage.getItem(pending)) {
     await follow();
@@ -227,6 +235,19 @@ export async function send(functionName, args, focus) {
 
 export function start(refresh) {
   reloadView = refresh;
+  const jump = document.createElement("a");
+  jump.href = legacy ? "?v=2" : "?v=1";
+  jump.textContent = legacy ? "Open current contract ↗" : "Browse v1 archive";
+  $("footer").append(jump);
+  if (legacy) {
+    const note = document.createElement("p");
+    note.textContent = "Archived v1 · read only. ";
+    note.append(jump.cloneNode(true));
+    $("header").after(note);
+    $("#wallet").hidden = true;
+    const create = $("#new") || $("#probe button");
+    create.hidden = true;
+  }
   $("#wallet").onclick = () => {
     let label = $("#account");
     if (!label) {

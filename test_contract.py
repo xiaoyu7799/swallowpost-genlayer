@@ -91,3 +91,26 @@ class Behavior(unittest.TestCase):
     def test_duplicate(self):
         with self.assertRaises(ValueError):
             self.app.post("Meet", "When?", " when? ")
+
+    def test_unused_disagreements(self):
+        self.app.post("Trip", "Where?", "When?")
+        self.sign("b")
+        self.output(first="DIRECT", second="ABSENT")
+        self.app.reply(1, 0, "Home")
+        values = iter([dict(first="DIRECT", second="INCOMPLETE"),
+                       dict(first="UNKNOWN", second="ABSENT")])
+        host.gl.nondet.exec_prompt = lambda *args, **kwargs: next(values)
+        self.app.reply(1, 1, "Home. Later.")
+        row = self.record()
+        self.assertEqual(row["letters"][1]["facts"], ["LOCKED", "NO_CREDIT"])
+        self.assertEqual(row["answers"], [0, -1])
+
+    def test_credit_disagreement(self):
+        self.app.post("Trip", "Where?", "When?")
+        self.sign("b")
+        values = iter([dict(first="DIRECT", second="ABSENT"),
+                       dict(first="INCOMPLETE", second="ABSENT")])
+        host.gl.nondet.exec_prompt = lambda *args, **kwargs: next(values)
+        with self.assertRaises(AssertionError):
+            self.app.reply(1, 0, "Home")
+        self.assertEqual(self.record()["letters"], [])

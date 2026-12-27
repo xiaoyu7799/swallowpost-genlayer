@@ -1,3 +1,4 @@
+import { legacy, version } from "./chain.js";
 import {
   wallet,
   read,
@@ -25,7 +26,7 @@ $("#post").onsubmit = (e) => {
   );
 };
 function render(r) {
-  const open = ["OPEN", "PARTIAL"].includes(r.state);
+  const open = !legacy && ["OPEN", "PARTIAL"].includes(r.state);
   const questions = r.questions
     .map((q, i) => {
       const a = r.letters[r.answers[i]];
@@ -40,6 +41,9 @@ function render(r) {
           ? '<div class="answer">' +
             esc(a.text) +
             "<br><small>" +
+            "Letter " +
+            (r.answers[i] + 1) +
+            " · " +
             short(a.by) +
             "</small></div>"
           : "") +
@@ -67,28 +71,41 @@ function render(r) {
           "<br><small>" +
           short(x.by) +
           " · " +
-          x.facts.join(" / ") +
+          x.facts
+            .map(
+              (fact, i) =>
+                "Q" +
+                (i + 1) +
+                " " +
+                ({
+                  DIRECT: "answered",
+                  LOCKED: "already settled",
+                  NO_CREDIT: "no credit",
+                }[fact] || esc(fact)),
+            )
+            .join(" · ") +
           "</small></p>",
       )
       .join("") +
     "</details>" +
-    (open
-      ? '<form id="reply"><label>Reply to either or both questions<textarea maxlength="500" required placeholder="Share specific details…"></textarea></label><button>Sign & send ↗</button></form>'
-      : '<p>Correspondence closed. <button id="next">Open newest post →</button></p>');
+    (legacy
+      ? ""
+      : open
+        ? '<form id="reply"><label>Reply to either or both questions<textarea maxlength="500" required placeholder="Share specific details…"></textarea></label><button>Sign & send ↗</button></form>'
+        : '<p>Correspondence closed. <button id="next">Open newest post →</button></p>');
   if (open)
     $("#reply").onsubmit = (e) => {
       e.preventDefault();
       send("reply", [id, r.letters.length, $("textarea").value.trim()], id);
     };
-  else $("#next").onclick = () => refresh(null).catch(report);
+  else if (!legacy) $("#next").onclick = () => refresh(null).catch(report);
 }
-
 
 let id = Number(new URLSearchParams(location.search).get("id")) || 1,
   seq = 0;
 function show(n, count, row, fresh) {
   id = n;
-  history.replaceState(null, "", "?id=" + n);
+  history.replaceState(null, "", "?v=" + version + "&id=" + n);
   $("#fresh").textContent = fresh
     ? "Finalized read"
     : "Saved snapshot · reconnect for updates";
