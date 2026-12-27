@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SwallowPost</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <strong>〰 Swallow Post</strong>WEEKEND EDITION
+      <button id="wallet">My postmark ↓</button>
+    </header>
+    <main>
+      <section>
+        <img src="./birds.png" alt="Two swallows carrying a ribbon" />
+        <h1>Two questions.<br /><i>Open replies.</i></h1>
+        <p>
+          Ask the neighborhood. GenLayer checks which questions each letter
+          answers. Facts are up to you.
+        </p>
+        <button id="new">＋ Write a post</button>
+      </section>
+      <article>
+        <nav>
+          <label
+            >Mailbag
+            <select id="history" aria-label="Select record"></select></label
+          ><button id="link">Copy link</button>
+        </nav>
+        <div id="record"></div>
+      </article>
+    </main>
+    <dialog id="compose">
+      <button class="close" onclick="this.parentNode.close()">×</button>
+      <h2>Dear neighbors,</h2>
+      <form id="post">
+        <label>Subject<input maxlength="80" required /></label
+        ><label>First question<input maxlength="220" required /></label
+        ><label>Second question<input maxlength="220" required /></label>
+        <p>Public forever. A different address must answer.</p>
+        <button>Send to the mailbag ↗</button>
+      </form>
+    </dialog>
+    <div id="tx" role="status" hidden>
+      <span id="notice"></span> <a id="hash" target="_blank" hidden></a
+      ><button id="resume" hidden>Resume</button><button id="dismiss">×</button>
+    </div>
+    <footer>
+      GenLayer Studionet · <a id="contract" target="_blank"></a>
+      <span id="fresh"></span> <button id="refresh">Refresh ↻</button>
+    </footer>
+    <aside id="access" hidden>
+      <button class="close" onclick="this.parentNode.hidden = true">×</button>
+      <h2>Sign your letters</h2>
+      <button id="injected">Use my wallet ↗</button
+      ><button id="guest">Try a disposable stamp</button>
+      <p>Public data · session keys disappear on reload. Use only test GEN.</p>
+    </aside>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "swallowpost-genlayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "python -m unittest -v",
+    "exercise": "node exercise.mjs",
+    "verify": "node verify.mjs",
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.1",
+    "@fontsource-variable/manrope": "6.0.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

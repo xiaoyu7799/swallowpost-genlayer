@@ -1,0 +1,65 @@
+[
+  [
+    0,
+    "post",
+    [
+      "Sunday print club",
+      "Where do we meet?",
+      "What should I bring?"
+    ]
+  ],
+  [
+    1,
+    "reply",
+    [
+      1,
+      0,
+      "We meet at the East Pier studio."
+    ]
+  ],
+  [
+    2,
+    "reply",
+    [
+      1,
+      1,
+      "Bring a cotton apron and two sheets of paper."
+    ]
+  ],
+  [
+    0,
+    "post",
+    [
+      "Rooftop radio",
+      "When does the broadcast start?",
+      "Which frequency should I tune to?"
+    ]
+  ],
+  [
+    1,
+    "reply",
+    [
+      2,
+      0,
+      "I'll send details later."
+    ]
+  ],
+  [
+    2,
+    "reply",
+    [
+      2,
+      1,
+      "The show starts at 7 pm."
+    ]
+  ],
+  [
+    0,
+    "post",
+    [
+      "Night market",
+      "Where is the entrance?",
+      "How much is admission?"
+    ]
+  ]
+]
